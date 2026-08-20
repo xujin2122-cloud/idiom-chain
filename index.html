@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>成语接龙 · 妙语连珠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">龍</span>
+        <div>
+          <h1 class="title">成语接龙</h1>
+          <p class="subtitle">一字一句，妙语连珠 · 以尾接首，语韵不绝</p>
+        </div>
+      </div>
+      <div class="status-chip" id="sourceBadge" role="status" aria-live="polite">
+        <span class="dot" id="sourceDot"></span>
+        <span id="sourceText">本地词库</span>
+      </div>
+    </header>
+
+    <section class="game-panel card" aria-label="当前接龙">
+      <div class="eyebrow">
+        <span>现在轮到</span>
+        <span class="count">已接 <b id="chainCount">0</b> 个</span>
+      </div>
+
+      <div class="current-word">
+        <div class="current-text">
+          <div class="word-row">
+            <span class="big-word" id="currentWord">—</span>
+          </div>
+          <p class="pinyin" id="currentPinyin"></p>
+        </div>
+        <div class="tail-block">
+          <span class="tail-label" id="tailPromptPrefix">请以</span>
+          <span class="tail-char" id="tailChar">—</span>
+          <span class="tail-label" id="tailPromptSuffix">开头</span>
+        </div>
+      </div>
+
+      <p class="meaning" id="currentMeaning"></p>
+
+      <form class="input-row" id="submitForm" autocomplete="off">
+        <label class="sr-only" for="idiomInput">输入接龙成语</label>
+        <input
+          id="idiomInput"
+          name="word"
+          type="text"
+          maxlength="8"
+          inputmode="text"
+          placeholder="输入一个成语…"
+          aria-describedby="submitHint"
+        />
+        <button class="btn btn-primary" id="submitBtn" type="submit">
+          接龙
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="field-hint" id="submitHint">以「—」字开头的四字成语</p>
+
+      <div class="panel-actions">
+        <button class="btn btn-ghost" id="hintBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v.1h5.6v-.1c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg>
+          我不会了，给点提示
+        </button>
+        <button class="btn btn-ghost" id="restartBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 9A8 8 0 0 1 19 7M18.5 15A8 8 0 0 1 5 17"/></svg>
+          重新开始
+        </button>
+      </div>
+    </section>
+
+    <section class="hints card" id="hintsArea" hidden>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">可以接这些</h2>
+          <p class="section-note">单击看释义出处，双击直接使用</p>
+        </div>
+        <button class="icon-btn" id="refreshHintsBtn" type="button" aria-label="换一批提示">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 9A8 8 0 0 1 19 7M18.5 15A8 8 0 0 1 5 17"/></svg>
+        </button>
+      </div>
+      <p class="hint-status" id="hintStatus" role="status" aria-live="polite"></p>
+      <div class="hint-grid" id="hintList"></div>
+    </section>
+
+    <section class="timeline card" aria-label="接龙历史">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">接龙轨迹</h2>
+          <p class="section-note">从起点一路走到这里</p>
+        </div>
+      </div>
+      <ol class="timeline-list" id="chainTimeline"></ol>
+    </section>
+
+    <footer class="footer">
+      <span>成语接龙 · 联网优先，本地兜底</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/idioms.js"></script>
+  <script src="data/common.js"></script>
+  <script src="data/extra.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
